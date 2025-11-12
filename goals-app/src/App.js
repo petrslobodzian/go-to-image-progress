@@ -1,5 +1,9 @@
 import { useState } from "react";
 import CreateGoal from "./CreateGoal";
+import VisualizeGoal from "./VisualizeGoal";
+import GoalDashboard from "./GoalDashboard";
+import GoalInsights from "./GoalInsights";
+import GoalAchieved from "./GoalAchieved";
 
 const initialGoals = [
   { icon: "home", name: "New Home" },
@@ -11,16 +15,36 @@ const initialGoals = [
 ];
 
 function App() {
-  const [isCreatingGoal, setIsCreatingGoal] = useState(false);
+  const [currentScreen, setCurrentScreen] = useState("goal-list");
   const [goals, setGoals] = useState(initialGoals);
 
   const handleCreateGoal = (newGoal) => {
-    setGoals((prevGoals) => [...prevGoals, { ...newGoal, icon: 'custom_goal' }]);
-    setIsCreatingGoal(false);
+    setGoals((prevGoals) => [...prevGoals, { ...newGoal, icon: "add_circle" }]);
+    setCurrentScreen("visualize-goal");
   };
 
-  if (isCreatingGoal) {
-    return <CreateGoal onBack={() => setIsCreatingGoal(false)} onCreateGoal={handleCreateGoal} />;
+  const reset = () => {
+    setCurrentScreen("goal-list");
+  }
+
+  if (currentScreen === "create-goal") {
+    return <CreateGoal onBack={() => setCurrentScreen("goal-list")} onCreateGoal={handleCreateGoal} />;
+  }
+
+  if (currentScreen === "visualize-goal") {
+    return <VisualizeGoal onBack={() => setCurrentScreen("create-goal")} onComplete={() => setCurrentScreen("goal-dashboard")} />;
+  }
+
+  if (currentScreen === "goal-dashboard") {
+    return <GoalDashboard onBack={() => setCurrentScreen("goal-list")} onDetails={() => setCurrentScreen("goal-insights")} />;
+  }
+
+  if (currentScreen === "goal-insights") {
+    return <GoalInsights onBack={() => setCurrentScreen("goal-dashboard")} />;
+  }
+
+  if (currentScreen === "goal-achieved") {
+    return <GoalAchieved onReset={reset} />;
   }
 
   return (
@@ -53,9 +77,7 @@ function App() {
             <div
               key={goal.name}
               className="flex flex-1 cursor-pointer flex-col items-start gap-3 rounded-xl border border-zinc-200 bg-white p-4 transition-all hover:border-primary/50 hover:bg-primary/5 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-primary/50 dark:hover:bg-primary/10"
-              onClick={() => {
-                /* Handle goal selection */
-              }}
+              onClick={() => setCurrentScreen("goal-dashboard")}
             >
               <span className="material-symbols-outlined text-zinc-900 dark:text-white">
                 {goal.icon}
@@ -70,7 +92,7 @@ function App() {
         <div className="p-4 pt-0">
           <div
             className="flex w-full cursor-pointer flex-row items-center gap-4 rounded-xl border border-dashed border-primary/50 bg-primary/10 p-4 transition-all hover:bg-primary/20 dark:border-primary/40 dark:bg-primary/20 dark:hover:bg-primary/30"
-            onClick={() => setIsCreatingGoal(true)}
+            onClick={() => setCurrentScreen("create-goal")}
           >
             <span className="material-symbols-outlined text-primary">
               add_circle

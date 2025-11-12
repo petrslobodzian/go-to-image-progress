@@ -2,9 +2,9 @@ import React, { useState } from 'react';
 
 const CreateGoal = ({ onBack, onCreateGoal }) => {
   const [goalName, setGoalName] = useState('');
-  const [targetAmount, setTargetAmount] = useState('');
+  const [targetAmount, setTargetAmount] = useState('50,000');
 
-  const isFormValid = goalName.trim() !== '' && parseFloat(targetAmount) > 0;
+  const isFormValid = goalName.trim() !== '' && parseFloat(targetAmount.replace(/,/g, '')) > 0;
 
   const handleCreateGoal = () => {
     if (isFormValid) {

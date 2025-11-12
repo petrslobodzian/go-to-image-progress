@@ -5,9 +5,17 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        primary: "#13ec5b",
-        "background-light": "#f6f8f6",
-        "background-dark": "#102216",
+        primary: "#28A745",
+        "background-light": "#F8F9FA",
+        "background-dark": "#0A1016",
+        "text-light-primary": "#003366",
+        "text-light-secondary": "#6C757D",
+        "text-dark-primary": "#F8F9FA",
+        "text-dark-secondary": "#9EADBB",
+        "card-light": "#FFFFFF",
+        "card-dark": "#16202B",
+        "border-light": "#E0E0E0",
+        "border-dark": "#313f50",
       },
       fontFamily: {
         display: ["Manrope", "sans-serif"],
@@ -20,5 +28,5 @@ module.exports = {
       },
     },
   },
-  plugins: [],
+  plugins: [require("@tailwindcss/forms")],
 };
