@@ -1,4 +1,7 @@
-const goals = [
+import { useState } from "react";
+import CreateGoal from "./CreateGoal";
+
+const initialGoals = [
   { icon: "home", name: "New Home" },
   { icon: "school", name: "Education" },
   { icon: "directions_car", name: "New Car" },
@@ -8,6 +11,18 @@ const goals = [
 ];
 
 function App() {
+  const [isCreatingGoal, setIsCreatingGoal] = useState(false);
+  const [goals, setGoals] = useState(initialGoals);
+
+  const handleCreateGoal = (newGoal) => {
+    setGoals((prevGoals) => [...prevGoals, { ...newGoal, icon: 'custom_goal' }]);
+    setIsCreatingGoal(false);
+  };
+
+  if (isCreatingGoal) {
+    return <CreateGoal onBack={() => setIsCreatingGoal(false)} onCreateGoal={handleCreateGoal} />;
+  }
+
   return (
     <div className="bg-background-light dark:bg-background-dark font-display">
       <div className="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden">
@@ -55,9 +70,7 @@ function App() {
         <div className="p-4 pt-0">
           <div
             className="flex w-full cursor-pointer flex-row items-center gap-4 rounded-xl border border-dashed border-primary/50 bg-primary/10 p-4 transition-all hover:bg-primary/20 dark:border-primary/40 dark:bg-primary/20 dark:hover:bg-primary/30"
-            onClick={() => {
-              /* Handle custom goal creation */
-            }}
+            onClick={() => setIsCreatingGoal(true)}
           >
             <span className="material-symbols-outlined text-primary">
               add_circle
